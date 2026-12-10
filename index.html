@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback · Pepper is missing!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10324a;--sea:#1fa2c4;--red:#e4572e;--sun:#ffb703;--sand:#fff6e3;--line:#d9c7a6}
+*{box-sizing:border-box}
+html{background:#f3dc9a}html,body{margin:0;min-height:100%;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#8fdcf2 0%,#bfeaf5 55%,#f3dc9a 55%,#f3dc9a 100%);background-attachment:fixed}
+button,input,textarea{font:inherit}
+input,textarea{-webkit-user-select:text!important;user-select:text!important}
+button{touch-action:manipulation;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+.card{background:var(--sand);border:3px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(16,50,74,.18);padding:22px clamp(16px,4vw,30px)}
+h1,h2{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;margin:0 0 8px;line-height:1.1}
+h1{font-size:clamp(30px,6vw,42px);color:var(--red)}
+h2{font-size:clamp(22px,4.6vw,30px)}
+.sub{margin:0 0 14px;color:#3d5a6c;font-weight:600}
+.prog{display:flex;gap:5px;margin:0 0 16px}.prog i{flex:1;height:8px;border-radius:9px;background:#e6dccb}.prog i.on{background:var(--sea)}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opts.five{grid-template-columns:repeat(5,1fr)}
+.opt{min-height:58px;border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;font-weight:800;font-size:18px;text-align:left;display:flex;gap:10px;align-items:center}
+.five .opt{flex-direction:column;justify-content:center;text-align:center;padding:10px 4px;font-size:13px;gap:4px}
+.five .opt span{font-size:clamp(32px,8vw,44px);line-height:1}
+.opt.on{border-color:var(--red);background:#ffe9df;box-shadow:0 0 0 3px rgba(228,87,46,.25)}
+.opt .em{font-size:26px}
+textarea{width:100%;min-height:110px;border:3px solid var(--line);border-radius:14px;padding:12px;font-size:18px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+.btn{min-height:52px;padding:10px 22px;border-radius:14px;border:0;font-weight:900;font-size:18px;background:var(--red);color:#fff;box-shadow:0 4px 0 #a33a1c}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a33a1c}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.btn:disabled{opacity:.45}
+.hint{font-size:15px;color:#3d5a6c;font-weight:600}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:clamp(22px,6vw,30px);letter-spacing:2px;background:#fff;border:3px dashed var(--red);border-radius:12px;padding:6px 14px;display:inline-block;margin:6px 0}
+.sum{list-style:none;padding:0;margin:10px 0}.sum li{padding:6px 0;border-bottom:1px dashed var(--line)}.sum b{display:inline-block;min-width:44%}
+.box{margin-top:14px;padding:12px 14px;border-radius:14px;background:#d8f3ee}
+.teach{margin-top:18px;text-align:center}
+.teach button{background:none;border:0;color:#3d5a6c;text-decoration:underline;font-weight:700}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0}.bar span{width:46%;font-size:15px}.bar i{height:20px;background:var(--sea);border-radius:6px;min-width:2px}.bar em{font-style:normal;font-weight:800;font-size:14px}
+.q{margin:16px 0 4px;font-weight:900}
+@media (max-width:520px){.five .opt{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card" id="app"></div>
+<p class="teach"><button id="tBtn">🔑 Für Lehrkräfte: Auswertung</button></p></div>
+<script>
+(function(){
+var Q=[
+ {id:'fun',t:'Wie viel Spaß hat das Spiel gemacht?',type:'five',o:[['😖','gar keinen'],['😕','wenig'],['😐','geht so'],['🙂','viel'],['🤩','sehr viel']]},
+ {id:'learn',t:'Wie viel Englisch hast du gelernt?',type:'five',o:[['😖','nichts'],['😕','wenig'],['😐','etwas'],['🙂','viel'],['🤩','sehr viel']]},
+ {id:'diff',t:'Wie waren die Aufgaben?',type:'one',o:[['🥱','zu leicht'],['👌','genau richtig'],['🥵','zu schwer']]},
+ {id:'best',t:'Was war am besten? (Du darfst mehrere antippen.)',type:'multi',o:[['🐱','Pepper suchen'],['🏘️','Die Leute in der Straße'],['🧩','Die Aufgaben'],['📝','Die Probe-Klassenarbeit'],['🏅','Die Urkunde'],['🇩🇪','Die Hilfe auf Deutsch']]},
+ {id:'ready',t:'Bist du jetzt besser für die Klassenarbeit vorbereitet?',type:'five',o:[['👎','nein'],['😕','eher nicht'],['😐','weiß nicht'],['🙂','eher ja'],['👍','ja!']]},
+ {id:'more',t:'Möchtest du öfter so ein Spiel im Englischunterricht?',type:'five',o:[['👎','nein'],['😕','eher nicht'],['😐','egal'],['🙂','eher ja'],['👍','ja!']]},
+ {id:'tech',t:'Hat das iPad gut funktioniert?',type:'one',o:[['✅','Ja, alles lief gut'],['🐢','Es war langsam'],['🧊','Es ist hängen geblieben'],['❓','Etwas anderes']]},
+ {id:'txt',t:'Was wünschst du dir für das nächste Spiel? (freiwillig)',type:'text'}
+];
+var A={},i=0,app=document.getElementById('app');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function visible(){return Q;}
+function prog(){var v=visible();return '<div class="prog">'+v.map(function(q,k){return '<i class="'+(k<=i?'on':'')+'"></i>';}).join('')+'</div>';}
+function start(){app.innerHTML='<h1>Wie fandest du das Spiel? 🐱</h1><p class="sub">Pepper is missing! · Englisch 5</p><p>Sag uns deine Meinung! Es gibt <b>keine falschen Antworten</b>.</p><ul><li>8 kurze Fragen</li><li>Du brauchst <b>keinen Namen</b></li><li>Am Ende bekommst du einen <b>Code</b></li></ul><div class="row"><span></span><button class="btn" id="go">Los geht’s ▶</button></div>';
+ document.getElementById('go').onclick=function(){i=0;show();};}
+function show(){var v=visible();if(i>=v.length){done();return;}var q=v[i];var h=prog()+'<p class="hint">Frage '+(i+1)+' von '+v.length+'</p><h2>'+esc(q.t)+'</h2>';
+ if(q.type==='text'){h+='<textarea id="tx" maxlength="400" placeholder="Schreib hier – oder lass es leer.">'+esc(A.txt||'')+'</textarea>';}
+ else{h+='<div class="opts'+(q.type==='five'?' five':'')+'">'+q.o.map(function(o,k){var on=q.type==='multi'?((A[q.id]||0)>>k&1):A[q.id]===k;return '<button class="opt'+(on?' on':'')+'" data-k="'+k+'">'+(q.type==='five'?'<span>'+o[0]+'</span>'+esc(o[1]):'<span class="em">'+o[0]+'</span>'+esc(o[1]))+'</button>';}).join('')+'</div>';}
+ h+='<div class="row"><button class="btn alt" id="back"'+(i===0?' style="visibility:hidden"':'')+'>◀ Zurück</button><button class="btn" id="next"'+(ready(q)?'':' disabled')+'>'+(i===v.length-1?'Fertig ✔':'Weiter ▶')+'</button></div>';
+ app.innerHTML=h;
+ app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var k=+b.dataset.k;if(q.type==='multi'){A[q.id]=(A[q.id]||0)^(1<<k);}else{A[q.id]=k;}show();if(q.type!=='multi'&&q.type!=='text'){setTimeout(function(){if(visible()[i]===q){i++;show();}},280);}};});
+ document.getElementById('back').onclick=function(){if(q.type==='text')A.txt=document.getElementById('tx').value;i--;show();};
+ document.getElementById('next').onclick=function(){if(q.type==='text')A.txt=document.getElementById('tx').value;i++;show();};}
+function ready(q){if(q.type==='text')return true;if(q.type==='multi')return true;return A[q.id]!=null;}
+var B36='0123456789ABCDEFGHJKMNPQRSTUVWXYZ';
+function makeCode(){var s=String(A.fun)+A.learn+A.diff+B36[A.best||0]+A.ready+A.more+A.tech;var c=0;for(var k=0;k<s.length;k++)c=(c*31+s.charCodeAt(k))%33;return 'PM-'+s.slice(0,4)+'-'+s.slice(4)+B36[c];}
+function decode(code){var s=String(code).toUpperCase().replace(/[^0-9A-Z]/g,'');if(s.indexOf('PM')===0)s=s.slice(2);if(s.length!==8)return null;var body=s.slice(0,7),chk=s[7];var c=0;for(var k=0;k<body.length;k++)c=(c*31+body.charCodeAt(k))%33;if(B36[c]!==chk)return null;
+ var r={fun:+body[0],learn:+body[1],diff:+body[2],best:B36.indexOf(body[3]),ready:+body[4],more:+body[5],tech:+body[6]};if(r.fun>4||r.learn>4||r.diff>2||r.best<0||r.ready>4||r.more>4||r.tech>3)return null;return r;}
+function lab(id,k){var q=Q.filter(function(x){return x.id===id;})[0];return q.o[k]?q.o[k][0]+' '+q.o[k][1]:'–';}
+function done(){var code=makeCode();var bestTxt=Q[3].o.filter(function(o,k){return (A.best||0)>>k&1;}).map(function(o){return o[0]+' '+o[1];}).join(', ')||'–';
+ app.innerHTML='<h1>Danke! 🎉</h1><p class="sub">Dein Feedback ist fertig.</p><p style="margin:0">Dein Code:</p><div class="code">'+code+'</div>'+
+ '<ul class="sum"><li><b>Spaß</b>'+lab('fun',A.fun)+'</li><li><b>Gelernt</b>'+lab('learn',A.learn)+'</li><li><b>Aufgaben</b>'+lab('diff',A.diff)+'</li><li><b>Am besten</b>'+esc(bestTxt)+'</li><li><b>Vorbereitet?</b>'+lab('ready',A.ready)+'</li><li><b>Öfter so?</b>'+lab('more',A.more)+'</li><li><b>iPad</b>'+lab('tech',A.tech)+'</li>'+(A.txt&&A.txt.trim()?'<li><b>Mein Wunsch</b>'+esc(A.txt.trim())+'</li>':'')+'</ul>'+
+ '<div class="box">📸 <b>So gibst du ab:</b> Mach einen <b>Screenshot</b> von dieser Seite (obere Taste + Lauter-Taste) und lade ihn auf TaskCards hoch – Titel: <b>Feedback</b>.</div>'+
+ '<div class="row"><button class="btn alt" id="edit">◀ Antworten ändern</button><button class="btn alt" id="new">Neues Feedback</button></div>';
+ document.getElementById('edit').onclick=function(){i=visible().length-1;show();};document.getElementById('new').onclick=function(){A={};start();};}
+function teach(){app.innerHTML='<h2>🔑 Auswertung für Lehrkräfte</h2><p class="hint">Codes von den Screenshots abtippen oder einfügen – einen pro Zeile (Bindestriche egal).</p><textarea id="codes" placeholder="PM-3214-1405K&#10;PM-…"></textarea><div class="row"><button class="btn alt" id="bk">◀ Zurück</button><button class="btn" id="ev">Auswerten</button></div><div id="res"></div>';
+ document.getElementById('bk').onclick=start;document.getElementById('ev').onclick=function(){var L=document.getElementById('codes').value.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);var R=[],bad=[];L.forEach(function(c){var d=decode(c);if(d)R.push(d);else bad.push(c);});
+  var out='<p><b>'+R.length+'</b> gültige Codes'+(bad.length?' · <span style="color:#a4161a">'+bad.length+' ungültig: '+esc(bad.join(', '))+'</span>':'')+'</p>';if(!R.length){document.getElementById('res').innerHTML=out;return;}
+  function chart(id,title,filter){var q=Q.filter(function(x){return x.id===id;})[0];var rr=R.filter(filter||function(){return true;});var n=rr.length||1;out+='<p class="q">'+esc(title)+' <span class="hint">('+rr.length+')</span></p>';q.o.forEach(function(o,k){var c=rr.filter(function(r){return id==='best'?(r.best>>k&1):r[id]===k;}).length;out+='<div class="bar"><span>'+o[0]+' '+esc(o[1])+'</span><i style="width:'+Math.round(c/n*45)+'%"></i><em>'+c+'</em></div>';});
+   if(q.type==='five'){var avg=rr.reduce(function(a,r){return a+r[id]+1;},0)/n;out+='<p class="hint">Durchschnitt: '+avg.toFixed(1).replace('.',',')+' von 5</p>';}}
+  chart('fun','Spaß');chart('learn','Gelernt');chart('diff','Schwierigkeit');chart('best','Am besten (Mehrfachwahl)');chart('ready','Besser vorbereitet auf die Klassenarbeit?');chart('more','Öfter so ein Spiel?');chart('tech','iPad');
+  out+='<p class="hint">Die freien Tipps stehen nur auf den Screenshots.</p>';document.getElementById('res').innerHTML=out;};}
+document.getElementById('tBtn').onclick=teach;
+window.__ev={A:A,decode:decode,makeCode:makeCode};
+start();})();
+</script>
+</body>
+</html>
